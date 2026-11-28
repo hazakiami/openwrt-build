@@ -102,7 +102,7 @@ jobs:
           # rules.mk 里只用 ifneq ($(CONFIG_CCACHE),) 判空来激活 ccache，
           # 命令行变量优先级高于 .config，并通过 MAKEFLAGS 传给所有子 make，
           # 因此无需在 .config 里写 CONFIG_CCACHE=y。
-          CCACHE_DIR="$PWD/.ccache" ccache -M 2G
+          CCACHE_DIR="$PWD/.ccache" ccache -M 8G
           echo "Starting firmware compilation..."
           make CONFIG_CCACHE=y -j$(nproc)
           echo "ccache stats:"
