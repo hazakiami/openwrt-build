@@ -44,6 +44,9 @@ jobs:
       - name: Initialize build environment
         run: |
           echo "Installing build dependencies..."
+          lscpu
+          lspci
+          free -h
           sudo apt update
           sudo apt install -y \
             bzip2 g++ gawk gcc git glibc-source libncurses-dev make
